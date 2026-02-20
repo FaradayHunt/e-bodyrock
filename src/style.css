@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rok-black: #0A0A0A;
+  --color-rok-dark: #111118;
+  --color-rok-card: #16161F;
+  --color-rok-card-alt: #1C1C28;
+  --color-rok-pink: #E91E8C;
+  --color-rok-magenta: #D6196F;
+  --color-rok-purple: #8B5CF6;
+  --color-rok-violet: #7C3AED;
+  --color-rok-border: rgba(233, 30, 140, 0.25);
+  --color-rok-glow: rgba(233, 30, 140, 0.15);
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-rok-black);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overflow-x: hidden;
+}
+
+@supports (height: 100dvh) {
+  :root { --vh: 1dvh; }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #E91E8C 0%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #E91E8C, #8B5CF6);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #E91E8C 0%, #8B5CF6 100%);
+  transition: all 0.2s ease-out;
+}
+
+.btn-gradient:hover {
+  box-shadow: 0 0 30px rgba(233, 30, 140, 0.4), 0 0 60px rgba(139, 92, 246, 0.2);
+  transform: translateY(-1px);
+}
+
+.card-glow {
+  background: var(--color-rok-card);
+  border: 1px solid var(--color-rok-border);
+  transition: all 0.2s ease-out;
+}
+
+.card-glow:hover {
+  border-color: rgba(233, 30, 140, 0.5);
+  box-shadow: 0 0 20px var(--color-rok-glow);
+}
+
+.neon-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #E91E8C, #8B5CF6, transparent);
+}
+
+select option {
+  background: #16161F;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E91E8C;
+}
